@@ -36,6 +36,7 @@ export type Database = {
           slack_enabled?: boolean
           updated_at?: string
         }
+        Relationships: []
       }
       habits: {
         Row: {
@@ -71,6 +72,7 @@ export type Database = {
           sort_order?: number
           updated_at?: string
         }
+        Relationships: []
       }
       habit_logs: {
         Row: {
@@ -88,8 +90,11 @@ export type Database = {
           created_at?: string
         }
         Update: never
+        Relationships: []
       }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
   }
 }
 

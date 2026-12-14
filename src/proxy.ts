@@ -2,11 +2,11 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 // 認証が必要なパスのプレフィックス
-const PROTECTED_PREFIXES = ['/dashboard', '/habits', '/profile', '/settings']
+const PROTECTED_PREFIXES = ['/dashboard', '/habits', '/profile', '/settings', '/update-password']
 // 認証済みユーザーがアクセスすると /dashboard にリダイレクトするパス
 const AUTH_PATHS = ['/login', '/register']
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
