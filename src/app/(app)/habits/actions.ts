@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 import { createClient } from '@/lib/supabase/server'
+import { notifyHabitCompletion } from '@/lib/slack/notify'
 
 export type HabitActionState = {
   error: string | null
@@ -213,6 +214,23 @@ export async function toggleHabitLog(
 
   if (mutation.error) {
     return { error: '達成記録を更新できませんでした。時間をおいて再度お試しください。' }
+  }
+
+  // 達成記録を追加したときのみSlack通知を送信
+  if (!existingLog) {
+    const { data: habitData } = await supabase
+      .from('habits')
+      .select('name')
+      .eq('id', habit.id)
+      .single()
+
+    if (habitData) {
+      await notifyHabitCompletion({
+        userId: user.id,
+        habitName: habitData.name,
+        loggedDate: parsed.data.loggedDate,
+      })
+    }
   }
 
   revalidatePath('/dashboard')
