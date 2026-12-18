@@ -11,6 +11,7 @@ export type Database = {
           slack_webhook_url: string | null
           slack_notify_time: string | null
           slack_enabled: boolean
+          profile_visibility: 'private' | 'public'
           created_at: string
           updated_at: string
         }
@@ -23,6 +24,7 @@ export type Database = {
           slack_webhook_url?: string | null
           slack_notify_time?: string | null
           slack_enabled?: boolean
+          profile_visibility?: 'private' | 'public'
           created_at?: string
           updated_at?: string
         }
@@ -34,6 +36,7 @@ export type Database = {
           slack_webhook_url?: string | null
           slack_notify_time?: string | null
           slack_enabled?: boolean
+          profile_visibility?: 'private' | 'public'
           updated_at?: string
         }
         Relationships: []
@@ -90,6 +93,23 @@ export type Database = {
           created_at?: string
         }
         Update: never
+        Relationships: []
+      }
+      profile_settings: {
+        Row: {
+          user_id: string
+          is_public: boolean
+          updated_at: string
+        }
+        Insert: {
+          user_id: string
+          is_public?: boolean
+          updated_at?: string
+        }
+        Update: {
+          is_public?: boolean
+          updated_at?: string
+        }
         Relationships: []
       }
     }
